@@ -30,14 +30,7 @@ public class SimulationManager implements Runnable {
     private SimulationFrame frame;
     private List<Task> generatedTasks;
     public SelectionPolicy selectionPolicy=SelectionPolicy.SHORTEST_TIME;
-   /* public SimulationManager() {
-        generatedTasks = new ArrayList<>();
-        scheduler=new Scheduler(numberOfServers,numberOfClients);
-        scheduler.changeStrategy(selectionPolicy);
-        frame=new SimulationFrame();
-        generatedTasks=new ArrayList<>();
-        generateRandomTasks();
-    }*/
+
     public SimulationManager(SimulationFrame frame) {
         this.frame = frame;
         this.timeLimit = frame.getSimulationTime();
@@ -108,15 +101,14 @@ public class SimulationManager implements Runnable {
             for(Task t:generatedTasks)
             {
                 System.out.print(t+ " ");
-                lines.add(t+" ");
             }
-
+            lines.add(generatedTasks.toString());
+            frame.updateSimulationPanel(this.scheduler.getServers(),new ArrayList<Task>(generatedTasks),currentTime);
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            frame.updateSimulationPanel(this.scheduler.getServers(),new ArrayList<Task>(generatedTasks),currentTime);
 
             if(ok==0&& generatedTasks.isEmpty())
                 break;
@@ -125,7 +117,7 @@ public class SimulationManager implements Runnable {
         System.out.println("\nSimulation finished.");
 
         try {
-                Files.write(path, lines);
+            Files.write(path, lines);
         } catch (IOException e) {
             System.err.println("Eroare: " + e.getMessage());
         }
@@ -135,19 +127,19 @@ public class SimulationManager implements Runnable {
         SimulationFrame frame=new SimulationFrame();
         frame.setVisible(true);
 
-            frame.getStartButton().addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    try{
-                        SimulationManager simManager = new SimulationManager(frame);
-                        frame.startSimulation(e);
-                        Thread t1 = new Thread(simManager);
-                        t1.start();
-                    }
-                    catch(Exception ex)
-                    {
-                        JOptionPane.showMessageDialog(frame, "Values are incorrect", "Error", JOptionPane.ERROR_MESSAGE);
-                    }
+        frame.getStartButton().addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                try{
+                    SimulationManager simManager = new SimulationManager(frame);
+                    frame.startSimulation(e);
+                    Thread t1 = new Thread(simManager);
+                    t1.start();
                 }
-            });
+                catch(Exception ex)
+                {
+                    JOptionPane.showMessageDialog(frame, "Values are incorrect", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
     }
 }

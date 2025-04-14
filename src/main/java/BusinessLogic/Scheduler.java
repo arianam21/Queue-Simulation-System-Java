@@ -20,32 +20,11 @@ public class Scheduler {
             Server server = new Server();
             servers.add(server);
             Thread thread = new Thread(server);
-            thread.start();//?
+            thread.start();
         }
     }
     public List<Server> getServers() {
         return servers;
-    }
-    public void setServers(List<Server> servers) {
-        this.servers = servers;
-    }
-    public int getMaxNoServers() {
-        return maxNoServers;
-    }
-    public void setMaxNoServers(int maxNoServers) {
-        this.maxNoServers = maxNoServers;
-    }
-    public int getMaxTasksPerServer() {
-        return maxTasksPerServer;
-    }
-    public void setMaxTasksPerServer(int maxTasksPerServer) {
-        this.maxTasksPerServer = maxTasksPerServer;
-    }
-    public Strategy getStrategy() {
-        return strategy;
-    }
-    public void setStrategy(Strategy strategy) {
-        this.strategy = strategy;
     }
     public void changeStrategy(SelectionPolicy policy) {
         if(policy==SelectionPolicy.SHORTEST_QUEUE)

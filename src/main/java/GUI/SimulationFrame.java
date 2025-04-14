@@ -91,8 +91,6 @@ public class SimulationFrame extends JFrame {
                             "Min Arrival Time: "+minArrivalTime+"\n",
                     "Simulation Settings", JOptionPane.INFORMATION_MESSAGE);
 
-
-
     }
     public void updateSimulationPanel(java.util.List<Server> servers, ArrayList<Task> waitingTasks, int currentTime) {
         simulationPanel.removeAll();
@@ -102,7 +100,7 @@ public class SimulationFrame extends JFrame {
         simulationPanel.add(timeLabel, BorderLayout.NORTH);
 
         JPanel serversPanel = new JPanel();
-        serversPanel.setLayout(new GridLayout(servers.size(), 1, 10, 10));
+        serversPanel.setLayout(new GridLayout(servers.size(), 1 ));
         int i=1;
         for (Server server : servers) {
             JPanel serverPanel = new JPanel();
@@ -120,7 +118,6 @@ public class SimulationFrame extends JFrame {
 
         JPanel waitingQueuePanel = new JPanel();
         waitingQueuePanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        waitingQueuePanel.setBackground(Color.LIGHT_GRAY);
         waitingQueuePanel.setBorder(BorderFactory.createTitledBorder("Waiting Queue"));
 
         for (Task task : waitingTasks) {
@@ -138,7 +135,7 @@ public class SimulationFrame extends JFrame {
 
     private JPanel createTaskPanel(Task task) {
         JPanel taskSquare = new JPanel();
-        taskSquare.setPreferredSize(new Dimension(50, 50));
+        taskSquare.setPreferredSize(new Dimension(55, 25));
         taskSquare.setBackground(Color.GREEN);
         taskSquare.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         taskSquare.setToolTipText("Task " + task.getID());

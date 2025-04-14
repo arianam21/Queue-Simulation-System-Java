@@ -11,17 +11,10 @@ public class Server implements Runnable {
         tasks = new LinkedBlockingQueue<>();
         waitingPeriod = new AtomicInteger(0);
     }
-
     public Task[] getTasks() {
 
         return tasks.toArray(new Task[0]);
     }
-    /*public void setTasks(BlockingQueue<Task> tasks) {
-        this.tasks = tasks;
-    }*/
-   /* public void setWaitingPeriod(AtomicInteger waitingPeriod) {
-        this.waitingPeriod = waitingPeriod;
-    }*/
     public int getWaitingPeriod() {
         return waitingPeriod.get();
     }
@@ -30,10 +23,8 @@ public class Server implements Runnable {
     }
     public void addTask(Task newTask) {
         tasks.add(newTask);
-        waitingPeriod.addAndGet(newTask.getServiceTime());///timp pt task
-        ///waitingPeriod.incrementAndGet();
+        waitingPeriod.addAndGet(newTask.getServiceTime());
     }
-
     @Override
     public void run() {
         while (true) {
@@ -63,34 +54,9 @@ public class Server implements Runnable {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            ///Thread.sleep(task.getServiceTime());
 
         }
     }
-   /* public void run() {
-        while (true) {
-            Task task = null;
-            try{
-                if(task==null)
-                    task = tasks.take();
-                int remainingTime=task.getServiceTime();
-                    while(remainingTime>0) {
-                            Thread.sleep(1000);
-                            remainingTime--;
-                            task.setServiceTime(remainingTime);
-                            waitingPeriod.decrementAndGet();
-                    }
-                    if(remainingTime==0) {
-                        task=null;
-                    }
-            }
-            catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                break;
-            }
-            ///Thread.sleep(task.getServiceTime());
-        }
-    }*/
     public String toString()
     {
         return tasks+", waitingPeriod="+waitingPeriod;
